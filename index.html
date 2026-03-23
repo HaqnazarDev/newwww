@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yangiliklar — Xabar.uz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0d0b;
+    --paper: #f5f0e8;
+    --paper-dark: #ece7db;
+    --accent: #c0392b;
+    --accent-dark: #96281b;
+    --muted: #7a7166;
+    --rule: #d4cfc5;
+    --highlight: #fff3cd;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ─── TOP BAR ─── */
+  .topbar {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .08em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 40px;
+  }
+  .topbar a { color: #aaa; text-decoration: none; margin-left: 16px; }
+  .topbar a:hover { color: var(--paper); }
+  .ticker { overflow: hidden; flex: 1; margin: 0 32px; }
+  .ticker-inner {
+    display: inline-block;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+    color: #bbb;
+  }
+  .ticker-inner span { color: var(--accent); margin-right: 4px; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── MASTHEAD ─── */
+  .masthead {
+    text-align: center;
+    padding: 36px 40px 20px;
+    border-bottom: 3px double var(--ink);
+    position: relative;
+  }
+  .masthead-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .masthead-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .masthead-title span { color: var(--accent); }
+  .masthead-tagline {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 6px 0;
+    margin: 12px auto 0;
+    max-width: 500px;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    border-bottom: 2px solid var(--ink);
+    background: var(--ink);
+  }
+  nav a {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--paper);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-right: 1px solid #333;
+    transition: background .2s, color .2s;
+  }
+  nav a:first-child { border-left: 1px solid #333; }
+  nav a:hover, nav a.active { background: var(--accent); color: #fff; }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  .grid-main {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 0;
+    margin-top: 32px;
+  }
+
+  .content-area { padding-right: 32px; border-right: 1px solid var(--rule); }
+  .sidebar { padding-left: 28px; }
+
+  /* ─── BREAKING BANNER ─── */
+  .breaking {
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  .breaking-label {
+    background: #fff;
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    flex-shrink: 0;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 24px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 24px;
+  }
+  .hero-main { position: relative; }
+  .hero-img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    background: #c9c0b4;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-placeholder {
+    width: 100%;
+    height: 320px;
+    background: linear-gradient(135deg, #2c2c2c 0%, #4a3f35 50%, #1a1a1a 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    position: relative;
+  }
+  .hero-img-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-label {
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .hero-headline a { color: inherit; text-decoration: none; }
+  .hero-headline a:hover { color: var(--accent); }
+  .hero-sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 12px;
+  }
+  .meta .author { color: var(--accent); font-weight: 500; }
+
+  .hero-side { display: flex; flex-direction: column; gap: 20px; }
+  .hero-side-item { padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+  .hero-side-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .side-img-placeholder {
+    width: 100%;
+    height: 120px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .side-img-placeholder div {
+    width: 100%;
+    height: 100%;
+  }
+  .hero-side-item .hero-headline { font-size: 17px; }
+
+  /* ─── 3-COL GRID ─── */
+  .section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 8px 0;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 24px;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .news-card { }
+  .card-img {
+    width: 100%;
+    height: 140px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .card-img div { width: 100%; height: 100%; transition: transform .4s ease; }
+  .news-card:hover .card-img div { transform: scale(1.04); }
+  .card-cat {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .card-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .card-headline a { color: inherit; text-decoration: none; }
+  .card-headline a:hover { color: var(--accent); }
+  .card-excerpt { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 8px; }
+
+  /* ─── LIST ITEMS ─── */
+  .list-section { margin-bottom: 28px; }
+  .list-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .list-img {
+    width: 80px;
+    height: 64px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .list-img div { width: 100%; height: 100%; }
+  .list-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+  .list-headline a { color: inherit; text-decoration: none; }
+  .list-headline a:hover { color: var(--accent); }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar-widget { margin-bottom: 28px; }
+  .sidebar-widget .section-title { font-size: 10px; }
+  .trending-list { list-style: none; }
+  .trending-list li {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .trending-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--rule);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 32px;
+    text-align: right;
+  }
+  .trending-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .trending-text a { color: inherit; text-decoration: none; }
+  .trending-text a:hover { color: var(--accent); }
+  .trending-meta { font-size: 10px; color: var(--muted); margin-top: 3px; font-family: 'IBM Plex Mono', monospace; letter-spacing: .04em; }
+
+  .weather-widget {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 20px;
+  }
+  .weather-city { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: #888; margin-bottom: 8px; font-family: 'IBM Plex Mono', monospace; }
+  .weather-temp { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 900; line-height: 1; }
+  .weather-desc { font-size: 13px; color: #aaa; margin-top: 4px; }
+  .weather-row { display: flex; justify-content: space-between; margin-top: 16px; font-size: 11px; color: #888; font-family: 'IBM Plex Mono', monospace; }
+
+  .ad-widget {
+    border: 1px solid var(--rule);
+    padding: 20px;
+    text-align: center;
+    background: var(--paper-dark);
+  }
+  .ad-label { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-family: 'IBM Plex Mono', monospace; }
+  .ad-content { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .ad-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 8px 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    margin-top: 8px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    margin-top: 48px;
+    padding: 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #333;
+    margin-bottom: 24px;
+  }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; color: var(--paper); }
+  .footer-brand span { color: var(--accent); }
+  .footer-about { font-size: 12px; color: #888; line-height: 1.6; margin-top: 10px; }
+  .footer-col h4 { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #888; margin-bottom: 14px; font-family: 'IBM Plex Mono', monospace; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a { color: #bbb; text-decoration: none; font-size: 13px; }
+  .footer-col ul li a:hover { color: #fff; }
+  .footer-bottom { display: flex; justify-content: space-between; font-size: 11px; color: #555; font-family: 'IBM Plex Mono', monospace; }
+
+  /* ─── UTILS ─── */
+  .divider-ornament {
+    text-align: center;
+    color: var(--muted);
+    font-size: 18px;
+    margin: 8px 0 24px;
+    letter-spacing: 8px;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .grid-main { grid-template-columns: 1fr; }
+    .content-area { padding-right: 0; border-right: none; }
+    .sidebar { padding-left: 0; border-top: 2px solid var(--ink); padding-top: 28px; margin-top: 28px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-side { display: none; }
+    .news-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    nav { flex-wrap: wrap; }
+    .topbar { display: none; }
+  }
+  @media (max-width: 600px) {
+    .masthead { padding: 24px 16px 16px; }
+    .news-grid { grid-template-columns: 1fr; }
+    .container { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span style="font-weight:600;letter-spacing:.12em;">XABAR.UZ</span>
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span>●</span> O'zbekiston iqtisodiyoti 6.2% o'sdi &nbsp;&nbsp;&nbsp;
+      <span>●</span> Toshkent metrosi yangi bekatlar qo'shmoqda &nbsp;&nbsp;&nbsp;
+      <span>●</span> Davlat byudjetida yangi o'zgarishlar &nbsp;&nbsp;&nbsp;
+      <span>●</span> Qishloq xo'jaligi eksporti rekord darajaga yetdi &nbsp;&nbsp;&nbsp;
+      <span>●</span> O'zbekiston iqtisodiyoti 6.2% o'sdi &nbsp;&nbsp;&nbsp;
+      <span>●</span> Toshkent metrosi yangi bekatlar qo'shmoqda &nbsp;&nbsp;&nbsp;
+      <span>●</span> Davlat byudjetida yangi o'zgarishlar &nbsp;&nbsp;&nbsp;
+      <span>●</span> Qishloq xo'jaligi eksporti rekord darajaga yetdi
+    </div>
+  </div>
+  <div>
+    <a href="#">Kirish</a>
+    <a href="#">Obuna</a>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-date">Dushanba, 23-Mart 2026 · Vol. XII, № 082</div>
+  <div class="masthead-title">Xabar<span>.</span>uz</div>
+  <div class="masthead-tagline">O'zbekistonning ishonchli xabar manbai</div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="active">Bosh sahifa</a>
+  <a href="#">Siyosat</a>
+  <a href="#">Iqtisodiyot</a>
+  <a href="#">Jamiyat</a>
+  <a href="#">Sport</a>
+  <a href="#">Texnologiya</a>
+  <a href="#">Madaniyat</a>
+  <a href="#">Dunyo</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- BREAKING -->
+  <div style="margin-top:24px;">
+    <div class="breaking">
+      <span class="breaking-label">Tezkor xabar</span>
+      O'zbekiston Prezidenti yangi iqtisodiy islohotlar dasturini e'lon qildi — batafsil ma'lumot quyida
+    </div>
+  </div>
+
+  <div class="grid-main">
+    <!-- CONTENT AREA -->
+    <div class="content-area">
+
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-main">
+          <div class="hero-img-placeholder" style="margin-bottom:16px;">
+            <svg width="100%" height="100%" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;">
+              <rect width="600" height="320" fill="#1e1e2e"/>
+              <rect x="0" y="0" width="600" height="320" fill="url(#grad1)"/>
+              <defs>
+                <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1a3a5c"/>
+                  <stop offset="100%" stop-color="#0f1a2e"/>
+                </linearGradient>
+              </defs>
+              <!-- Capitol silhouette -->
+              <rect x="220" y="180" width="160" height="100" fill="#0d2240"/>
+              <rect x="260" y="150" width="80" height="130" fill="#0d2240"/>
+              <rect x="280" y="120" width="40" height="160" fill="#112a4a"/>
+              <polygon points="300,80 280,120 320,120" fill="#112a4a"/>
+              <rect x="295" y="60" width="10" height="25" fill="#c0392b"/>
+              <!-- Windows -->
+              <rect x="230" y="200" width="10" height="12" fill="#f0c040" opacity=".6"/>
+              <rect x="250" y="200" width="10" height="12" fill="#f0c040" opacity=".6"/>
+              <rect x="340" y="200" width="10" height="12" fill="#f0c040" opacity=".6"/>
+              <rect x="360" y="200" width="10" height="12" fill="#f0c040" opacity=".3"/>
+              <rect x="270" y="155" width="8" height="10" fill="#f0c040" opacity=".5"/>
+              <rect x="322" y="155" width="8" height="10" fill="#f0c040" opacity=".5"/>
+              <!-- Stars -->
+              <circle cx="50" cy="40" r="1.5" fill="#fff" opacity=".6"/>
+              <circle cx="120" cy="20" r="1" fill="#fff" opacity=".4"/>
+              <circle cx="500" cy="30" r="1.5" fill="#fff" opacity=".5"/>
+              <circle cx="560" cy="60" r="1" fill="#fff" opacity=".3"/>
+              <circle cx="80" cy="80" r="1" fill="#fff" opacity=".3"/>
+            </svg>
+          </div>
+          <span class="hero-label">Siyosat</span>
+          <h1 class="hero-headline">
+            <a href="#">Yangi iqtisodiy islohotlar: 2030-yilga qadar yalpi ichki mahsulotni ikki baravar oshirish rejalashtirilmoqda</a>
+          </h1>
+          <p class="hero-sub">Hukumat tomonidan taqdim etilgan dasturda qishloq xo'jaligi, IT sektori va turizm sohalariga alohida e'tibor qaratiladi. Mutaxassislar yangi strategiyani ijobiy baholashmoqda.</p>
+          <div class="meta">
+            <span class="author">Aziz Karimov</span>
+            <span>Bugun, 09:15</span>
+            <span>5 daqiqa o'qish</span>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="hero-side-item">
+            <div class="side-img-placeholder">
+              <div style="background:linear-gradient(135deg,#1a4a3a,#0d2e22);display:flex;align-items:center;justify-content:center;">
+                <svg width="100%" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="200" height="120" fill="url(#g2)"/>
+                  <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a5c3a"/><stop offset="100%" stop-color="#0d3020"/></linearGradient></defs>
+                  <circle cx="100" cy="50" r="30" fill="none" stroke="#4caf50" stroke-width="2" opacity=".5"/>
+                  <circle cx="100" cy="50" r="20" fill="none" stroke="#4caf50" stroke-width="1" opacity=".3"/>
+                  <line x1="70" y1="80" x2="130" y2="80" stroke="#4caf50" stroke-width="1" opacity=".4"/>
+                  <line x1="80" y1="90" x2="120" y2="90" stroke="#4caf50" stroke-width="1" opacity=".3"/>
+                  <polyline points="40,90 60,60 80,70 100,45 120,55 140,30 160,40" fill="none" stroke="#81c784" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+            <span class="hero-label" style="font-size:9px;padding:2px 7px;">Iqtisodiyot</span>
+            <h2 class="hero-headline"><a href="#">So'm kursi barqarorlashdi: Dollar 12 870 so'mdan savdolanmoqda</a></h2>
+            <div class="meta">
+              <span>Bugun, 08:42</span>
+            </div>
+          </div>
+          <div class="hero-side-item">
+            <div class="side-img-placeholder">
+              <div style="background:linear-gradient(135deg,#3a1a4a,#1e0d2e);display:flex;align-items:center;justify-content:center;">
+                <svg width="100%" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="200" height="120" fill="url(#g3)"/>
+                  <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2d1b69"/><stop offset="100%" stop-color="#1a0d3e"/></linearGradient></defs>
+                  <rect x="20" y="40" width="30" height="60" fill="#7c4dff" opacity=".6" rx="2"/>
+                  <rect x="60" y="25" width="30" height="75" fill="#7c4dff" opacity=".8" rx="2"/>
+                  <rect x="100" y="50" width="30" height="50" fill="#7c4dff" opacity=".5" rx="2"/>
+                  <rect x="140" y="20" width="30" height="80" fill="#b388ff" opacity=".7" rx="2"/>
+                </svg>
+              </div>
+            </div>
+            <span class="hero-label" style="font-size:9px;padding:2px 7px;">Texnologiya</span>
+            <h2 class="hero-headline"><a href="#">O'zbekiston IT eksporti 2025-yilda 800 million dollarga yetdi</a></h2>
+            <div class="meta">
+              <span>Kecha, 18:30</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-ornament">— ✦ —</div>
+
+      <!-- 3-COL NEWS GRID -->
+      <div class="section-title">So'nggi yangiliklar</div>
+      <div class="news-grid">
+
+        <div class="news-card">
+          <div class="card-img">
+            <div style="background:linear-gradient(160deg,#1a2a4a,#0d1a30);">
+              <svg width="100%" height="140" viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg">
+                <rect width="180" height="140" fill="url(#gc1)"/>
+                <defs><linearGradient id="gc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a4060"/><stop offset="100%" stop-color="#0d2040"/></linearGradient></defs>
+                <circle cx="90" cy="60" r="35" fill="none" stroke="#64b5f6" stroke-width="1.5" opacity=".4"/>
+                <path d="M90 25 A35 35 0 0 1 125 60" fill="none" stroke="#2196f3" stroke-width="2.5"/>
+                <circle cx="90" cy="60" r="5" fill="#2196f3"/>
+                <line x1="90" y1="60" x2="110" y2="40" stroke="#2196f3" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card-cat">Sport</div>
+          <h3 class="card-headline"><a href="#">O'zbekiston futbol terma jamoasi FIFA reytingida 5 pog'ona ko'tarildi</a></h3>
+          <p class="card-excerpt">Milliy terma jamoa so'nggi o'yinlardagi muvaffaqiyatlar natijasida jahon reytingida yuqori o'rinni egalladi.</p>
+          <div class="meta">
+            <span>Bugun, 11:00</span>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <div class="card-img">
+            <div style="background:linear-gradient(160deg,#3a2a0a,#2e1a00);">
+              <svg width="100%" height="140" viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg">
+                <rect width="180" height="140" fill="url(#gc2)"/>
+                <defs><linearGradient id="gc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5d4037"/><stop offset="100%" stop-color="#3e2723"/></linearGradient></defs>
+                <rect x="40" y="70" width="100" height="50" rx="3" fill="#795548" opacity=".6"/>
+                <rect x="60" y="50" width="60" height="72" rx="2" fill="#8d6e63" opacity=".7"/>
+                <polygon points="90,20 60,50 120,50" fill="#a1887f" opacity=".8"/>
+                <rect x="80" y="80" width="20" height="40" fill="#4e342e" opacity=".9"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card-cat">Madaniyat</div>
+          <h3 class="card-headline"><a href="#">Samarqand shahri UNESCO Jahon merosi ro'yxatini kengaytirmoqda</a></h3>
+          <p class="card-excerpt">Qadimiy shahar yangi tarixiy yodgorliklarni xalqaro himoya ostiga olish uchun hujjatlarni tayyorladi.</p>
+          <div class="meta">
+            <span>Kecha, 16:20</span>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <div class="card-img">
+            <div style="background:linear-gradient(160deg,#0a3a1a,#062010);">
+              <svg width="100%" height="140" viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg">
+                <rect width="180" height="140" fill="url(#gc3)"/>
+                <defs><linearGradient id="gc3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b5e20"/><stop offset="100%" stop-color="#0a3010"/></linearGradient></defs>
+                <ellipse cx="90" cy="100" rx="70" ry="20" fill="#2e7d32" opacity=".3"/>
+                <rect x="82" y="40" width="16" height="60" fill="#33691e" opacity=".8"/>
+                <ellipse cx="90" cy="35" rx="30" ry="25" fill="#388e3c" opacity=".9"/>
+                <ellipse cx="70" cy="55" rx="20" ry="18" fill="#43a047" opacity=".7"/>
+                <ellipse cx="110" cy="50" rx="22" ry="20" fill="#2e7d32" opacity=".7"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card-cat">Ekologiya</div>
+          <h3 class="card-headline"><a href="#">O'zbekiston 2030-yilga qadar 1 milliard daraxt ekish dasturini boshladi</a></h3>
+          <p class="card-excerpt">Ekologik dastur doirasida barcha viloyatlarda ko'kalamzorlashtirish ishlari kuchaytiriladi.</p>
+          <div class="meta">
+            <span>22-Mart, 14:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIST SECTION -->
+      <div class="section-title">Jamiyat</div>
+      <div class="list-section">
+        <div class="list-item">
+          <div class="list-img">
+            <div style="background:linear-gradient(135deg,#1a3a5c,#0d2040);width:100%;height:100%;"></div>
+          </div>
+          <div>
+            <h3 class="list-headline"><a href="#">Toshkentda yangi metro liniyasi 2027-yilda ishga tushiriladi</a></h3>
+            <p style="font-size:12px;color:var(--muted);line-height:1.4;margin-bottom:4px;">Yangi Yunusobod-Chilonzor yo'nalishi poytaxt transporti tizimini sezilarli yaxshilaydi.</p>
+            <div class="meta"><span>Bugun, 10:30</span><span class="author">Dilnoza Yusupova</span></div>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="list-img">
+            <div style="background:linear-gradient(135deg,#5c1a1a,#401010);width:100%;height:100%;"></div>
+          </div>
+          <div>
+            <h3 class="list-headline"><a href="#">O'zbekistonda o'rtacha ish haqi 2025-yilda 28% oshdi</a></h3>
+            <p style="font-size:12px;color:var(--muted);line-height:1.4;margin-bottom:4px;">Statistika qo'mitasi ma'lumotlariga ko'ra, eng yuqori o'sish IT va sanoat sektorlarida kuzatildi.</p>
+            <div class="meta"><span>Kecha, 20:00</span><span class="author">Bobur Xasanov</span></div>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="list-img">
+            <div style="background:linear-gradient(135deg,#1a5c3a,#0d3020);width:100%;height:100%;"></div>
+          </div>
+          <div>
+            <h3 class="list-headline"><a href="#">Yangi ta'lim standarti: maktablarda sun'iy intellektni o'rganish majburiy bo'ladi</a></h3>
+            <p style="font-size:12px;color:var(--muted);line-height:1.4;margin-bottom:4px;">2026-2027 o'quv yilidan boshlab barcha umumta'lim maktablarida AI asoslari o'rgatiladi.</p>
+            <div class="meta"><span>22-Mart, 09:00</span><span class="author">Malika Rahimova</span></div>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="list-img">
+            <div style="background:linear-gradient(135deg,#3a3a1a,#2a2a0d);width:100%;height:100%;"></div>
+          </div>
+          <div>
+            <h3 class="list-headline"><a href="#">Buxoro viloyatida quyosh energiyasi stansiyasi qurilishi boshlanadi</a></h3>
+            <p style="font-size:12px;color:var(--muted);line-height:1.4;margin-bottom:4px;">500 megavattlik yangi stansiya 2028-yilga qadar ishga tushirilishi rejalashtirilgan.</p>
+            <div class="meta"><span>21-Mart, 15:45</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- TRENDING -->
+      <div class="sidebar-widget">
+        <div class="section-title">Eng ko'p o'qilgan</div>
+        <ul class="trending-list">
+          <li>
+            <div class="trending-num">1</div>
+            <div>
+              <div class="trending-text"><a href="#">Prezident yangi vazirlar mahkamasi tarkibini e'lon qildi</a></div>
+              <div class="trending-meta">48 240 ko'rish</div>
+            </div>
+          </li>
+          <li>
+            <div class="trending-num">2</div>
+            <div>
+              <div class="trending-text"><a href="#">Dollar kursi yana pasaydi: prognozlar nimani ko'rsatmoqda?</a></div>
+              <div class="trending-meta">31 870 ko'rish</div>
+            </div>
+          </li>
+          <li>
+            <div class="trending-num">3</div>
+            <div>
+              <div class="trending-text"><a href="#">Toshkentda yangi havola ko'prigi ochildi</a></div>
+              <div class="trending-meta">24 150 ko'rish</div>
+            </div>
+          </li>
+          <li>
+            <div class="trending-num">4</div>
+            <div>
+              <div class="trending-text"><a href="#">O'zbekistonlik sportchi Osiyo chempionini mag'lub etdi</a></div>
+              <div class="trending-meta">19 320 ko'rish</div>
+            </div>
+          </li>
+          <li>
+            <div class="trending-num">5</div>
+            <div>
+              <div class="trending-text"><a href="#">Yangi pasport qoidalari 2026-yil apreldan kuchga kiradi</a></div>
+              <div class="trending-meta">15 900 ko'rish</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- WEATHER -->
+      <div class="sidebar-widget">
+        <div class="section-title">Ob-havo</div>
+        <div class="weather-widget">
+          <div class="weather-city">Toshkent, O'zbekiston</div>
+          <div class="weather-temp">+18°</div>
+          <div class="weather-desc">Qisman bulutli, shamol 12 km/h</div>
+          <div class="weather-row">
+            <span>Nam: 45%</span>
+            <span>Min/Max: +12°/+21°</span>
+          </div>
+          <div style="margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#888;">
+            <div><div style="font-size:16px;margin-bottom:4px;">☀️</div>Sal<div style="color:#fff;font-weight:600;">20°</div></div>
+            <div><div style="font-size:16px;margin-bottom:4px;">⛅</div>Chor<div style="color:#fff;font-weight:600;">17°</div></div>
+            <div><div style="font-size:16px;margin-bottom:4px;">🌧️</div>Pay<div style="color:#fff;font-weight:600;">15°</div></div>
+            <div><div style="font-size:16px;margin-bottom:4px;">☀️</div>Shan<div style="color:#fff;font-weight:600;">22°</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD -->
+      <div class="sidebar-widget">
+        <div class="ad-widget">
+          <div class="ad-label">E'lon</div>
+          <div class="ad-content">Xabar.uz Premium</div>
+          <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;">Reklama yo'q. To'liq kontent. Kunlik tahlillar. Oylik 29,000 so'mdan.</p>
+          <button class="ad-btn">Bepul sinab ko'ring</button>
+        </div>
+      </div>
+
+      <!-- LATEST VIDEO -->
+      <div class="sidebar-widget">
+        <div class="section-title">Video yangiliklar</div>
+        <div style="background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:12px;cursor:pointer;position:relative;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a2a4a,#0d1a30);"></div>
+          <div style="position:relative;width:50px;height:50px;border-radius:50%;background:rgba(192,57,43,.9);display:flex;align-items:center;justify-content:center;">
+            <div style="width:0;height:0;border-style:solid;border-width:9px 0 9px 18px;border-color:transparent transparent transparent #fff;margin-left:4px;"></div>
+          </div>
+          <div style="position:absolute;bottom:10px;left:12px;font-size:12px;font-weight:600;color:#fff;font-family:'Playfair Display',serif;">Iqtisodiy islohotlar tahlili</div>
+          <div style="position:absolute;bottom:10px;right:12px;font-size:10px;color:#aaa;font-family:'IBM Plex Mono',monospace;">14:32</div>
+        </div>
+        <ul style="list-style:none;">
+          <li style="padding:10px 0;border-bottom:1px solid var(--rule);font-size:12px;font-family:'Playfair Display',serif;font-weight:700;color:var(--ink);cursor:pointer;">▶ Toshkentda yangi metro liniyasi · 3:47</li>
+          <li style="padding:10px 0;border-bottom:1px solid var(--rule);font-size:12px;font-family:'Playfair Display',serif;font-weight:700;color:var(--ink);cursor:pointer;">▶ Samarqandning yangi qiyofasi · 8:12</li>
+          <li style="padding:10px 0;font-size:12px;font-family:'Playfair Display',serif;font-weight:700;color:var(--ink);cursor:pointer;">▶ Sport qahramonlari 2025 · 5:20</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Xabar<span>.</span>uz</div>
+      <div class="footer-about">O'zbekistonning eng ishonchli va keng qamrovli yangiliklar manbai. 2014-yildan beri siz bilan. Mustaqil, xolis, tezkor.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Bo'limlar</h4>
+      <ul>
+        <li><a href="#">Siyosat</a></li>
+        <li><a href="#">Iqtisodiyot</a></li>
+        <li><a href="#">Jamiyat</a></li>
+        <li><a href="#">Sport</a></li>
+        <li><a href="#">Madaniyat</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kompaniya</h4>
+      <ul>
+        <li><a href="#">Biz haqimizda</a></li>
+        <li><a href="#">Tahririyat</a></li>
+        <li><a href="#">Reklama</a></li>
+        <li><a href="#">Aloqa</a></li>
+        <li><a href="#">Ish o'rinlari</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Ijtimoiy tarmoqlar</h4>
+      <ul>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Twitter/X</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Xabar.uz — Barcha huquqlar himoyalangan</span>
+    <span>Maxfiylik siyosati · Foydalanish shartlari · Cookie</span>
+  </div>
+</footer>
+
+</body>
+</html>
